@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETFLIX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-toggle" aria-label="Alternar modo claro/escuro">Modo Light</button>
+    <main>
+        <h1>Quem está assistindo? </h1>
+        <section class="profiles">
+            <ul>
+                <li>
+                    <ol>
+                        <li class="profile">
+                            <a href="catalogo/catalogo.html">
+                                <img src="/assets/perfil1.png" alt="Um personagem de aparencia gótica , apatico segurando um monóculo ">
+                                <p>Mr Gótico</p>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo.html">
+                                <img src="/assets/perfil2.png" alt="Um personagem de aparencia gótica , apatico com boné azul com a letra j no centro do boné ">
+                                <p>Mr Gótico e seu boné</p>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo.html">
+                                <img src="/assets/perfil3.png" alt="Um personagem brasileiro cor parda cabelo preto , óculos preto acima da testa">
+                                <p>André Brasileiro</p>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo.html">
+                                <img src="/assets/tintin.jpg" alt="O personagem tintin junto com seu cachorro Milu correndo para o lado direito da tela, sombra do titin um fundo amarelo ">
+                                <p>Tintin</p>
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const body = document.body;
+        const toggle = document.getElementById('theme-toggle');
+
+        const savedTheme = localStorage.getItem('netflixTheme');
+        if (savedTheme === 'light') {
+            body.classList.add('light');
+            toggle.textContent = 'Modo Dark';
+        }
+
+        toggle.addEventListener('click', () => {
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                toggle.textContent = 'Modo Light';
+                localStorage.setItem('netflixTheme', 'dark');
+            } else {
+                body.classList.add('light');
+                toggle.textContent = 'Modo Dark';
+                localStorage.setItem('netflixTheme', 'light');
+            }
+        });
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+/* Netflix style inspired */
+
+/* Reset global
+   - margin/padding: remove espaçamento padrão nos elementos
+   - box-sizing:border-box: inclui padding/border nas dimensões básicas
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estrutura principal da página
+   - width/min-height para ocupar tela inteira
+   - font-family padrão legível
+   - background com degradê escuro estilo Netflix
+   - cor padrão branca para o texto
+   - text-rendering e font-smoothing para melhorar visual de fontes
+*/
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at top, #1f1f1f 0%, #0f0f0f 45%, #030303 100%);
+    color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Light mode overrides */
+body.light {
+    background: radial-gradient(circle at top, #f6f6f6 0%, #e8e8e8 45%, #d1d1d1 100%);
+    color: #111111;
+}
+
+body.light main {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+body.light h1 {
+    color: #e50914;
+}
+
+body.light .profile {
+    background: linear-gradient(180deg, rgba(250, 250, 250, 0.9), rgba(240, 240, 240, 0.98));
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light .profile p {
+    color: #202020;
+}
+
+body.light .profile img {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+
+/* Centralizar conteúdo na tela
+   - flex container para centralizar vertical/horizontalmente
+   - padding para espaçamento interno geral
+*/
+body {
+    display: flex;
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+    padding: 1.5rem;
+}
+
+/* Card de conteúdo principal
+   - width limitado para não ficar muito esticado
+   - padding, borda arredondada e fundo levemente translúcido
+   - box-shadow para profundidade e destaque
+*/
+main {
+    width: min(990px, 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    background: rgba(6, 9, 14, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* Título com estilo Netflix
+   - fonte em vermelho e caixa alta
+   - espaçamento entre letras e centralização
+*/
+h1 {
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    color: #e50914;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* Contêiner de perfis em grade responsiva
+   - auto-fill com minmax garante columns flexíveis
+   - gap define espaçamento uniforme entre cartas
+*/
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+/* Remove marcadores de listas para lista não ordenada e ordenada */
+.profiles ul,
+.profiles ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Cada perfil como card chamativo
+   - fundo gradiente escuro + borda semi-transparente
+   - transição suave nos estados de hover/ foco
+   - cursor pointer para indicar clique
+*/
+.profile {
+    background: linear-gradient(180deg, rgba(22, 24, 29, 0.8), rgba(20, 23, 29, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    padding: 0.8rem;
+}
+
+/* Efeito de foco/hover para acessibilidade e interatividade
+   - transform eleva um pouco o card
+   - borda e sombra mais intensa para destaque
+*/
+.profile:hover,
+.profile:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(229, 9, 20, 0.8);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Imagem do perfil
+   - largura total do card
+   - object-fit cover para cortar proporcionalmente
+   - borda e margin para separação do texto
+*/
+.profile img {
+    width: 100%;
+    height: auto;
+    max-height: 140px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Texto do nome do perfil
+   - tamanho e peso para boa legibilidade
+   - color complementa fundo escuro
+*/
+.profile p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ededed;
+}
+
+/* Ajustes responsivos para telas pequenas
+   - main e h1 ficam menores para caber em viewports estreitos
+*/
+/* Responsividade para mobile pequeno */
+@media (max-width: 600px) {
+    main {
+        /*aumenta a margem superior para dar mais espaço em telas pequenas*/
+        margin-top: 5rem;
+        padding: 2rem 0;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .profiles {
+        gap: 0.75rem;
+    }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    main {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: clamp(1.9rem, 3vw, 2rem);
+        margin-bottom: 1.4rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.9rem;
+    }
+
+    .profile img {
+        max-height: 130px;
+    }
+}
+
+/* Responsividade para desktop e telas maiores (>= 769px) */
+@media (min-width: 769px) and (max-width: 900px) {
+    body {
+        padding: 2rem;
+    }
+
+    main {
+        padding: 2.2rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 2.2vw, 2.3rem);
+        margin-bottom: 1.6rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 1.1rem;
+    }
+
+    .profile {
+        padding: 0.95rem;
+    }
+}
+
+/* Tornar horizontal para telas maiores que 900px */
+@media (min-width: 901px) and (max-width: 1200px) {
+    body {
+        padding: 2rem;
+    }
+
+    main {
+        padding: 2.2rem;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 2.2vw, 2.3rem);
+        margin-bottom: 1.6rem;
+    }
+
+    .profiles {
+        display: block; /* mantém wrapper de seção simples */
+    }
+
+    .profiles ul,
+    .profiles ol {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.1rem;
+        padding: 0;
+        margin: 0;
+    }
+
+    .profiles li.profile {
+        flex: 0 0 calc(33.333% - 1.1rem);
+        max-width: calc(33.333% - 1.1rem);
+    }
+
+    .profile {
+        padding: 0.95rem;
+    }
+}
+
+/* Ajustes para desktop plus */
+@media (min-width: 1201px) {
+    body {
+        padding: 3rem;
+    }
+
+    main {
+        padding: 2.5rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .profiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .profile {
+        flex: 0 0 calc(25% - 1.2rem);
+        max-width: calc(25% - 1.2rem);
+    }
+
+    .profile img {
+        max-height: 150px;
+    }
+}
+
